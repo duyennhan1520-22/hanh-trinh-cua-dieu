@@ -45,6 +45,8 @@ ul.r{padding-left:20px;max-width:60ch}ul.r li{margin-bottom:6px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--btn)}
 .hint{font-size:14px;color:var(--soft);margin:0}
+.sn{font:inherit;font-size:13px;background:transparent;color:#F4F0E5;border:1px solid #78876A;border-radius:99px;padding:2px 11px;margin-right:10px;cursor:pointer}
+.hot{font-size:13px;color:var(--soft);margin:0 0 2px}
 .big{font:700 52px/1 "Playfair Display",Georgia,serif}
 button:focus-visible{outline:3px solid #e0b84a;outline-offset:2px}
 .fade{animation:f .5s ease}
@@ -55,7 +57,7 @@ button:focus-visible{outline:3px solid #e0b84a;outline-offset:2px}
 </head>
 <body>
 <div class="wrap">
-<div class="bar"><b>Hành trình của Diểu</b><span id="sc">Điểm: 0</span></div>
+<div class="bar"><b>Hành trình của Diểu</b><span><button class="sn" id="sn">Âm thanh: bật</button><span id="sc">Điểm: 0</span></span></div>
 <div class="card" id="app"><div class="body"><h2>Cần mở bằng trình duyệt</h2><p>Trò chơi cần chạy trong trình duyệt (Safari, Chrome). Nếu bạn đang xem bản tải về trong Tệp hoặc Xem nhanh, hãy mở lại bằng link gốc trong trình duyệt.</p></div></div>
 </div>
 <script>
@@ -87,42 +89,66 @@ if(x=='flowers')for(let i=0;i<16;i++)o+='<circle cx="'+(30+i*36)+'" cy="'+(262+i
 if(x=='dim')o+='<rect width="600" height="300" fill="#101a14" opacity=".2"/>';
 return o+'</svg>'}
 const Q={
-q1:{q:'Mùa xuân và tiếng chim ở đầu tác phẩm có dụng ý gì?',o:['Báo trước một cuộc chiến ác liệt giữa người và thú','Tạo nền sinh động, hài hòa của tự nhiên, đối lập với sự can thiệp của con người','Chỉ để giới thiệu thời gian của câu chuyện'],a:1,w:'Không gian rừng xuân yên bình làm nền cho xung đột khi con người bước vào bằng khẩu súng.'},
-qa:{q:'Phản ứng của đàn khỉ buộc Diểu phải đối diện với điều gì?',o:['Nỗi đau mất mát, tình mẫu tử của loài vật và sự day dứt của chính mình','Niềm vui chiến thắng dễ dàng','Nguy hiểm từ một con thú dữ khác'],a:0,w:'Ánh mắt và tiếng kêu của khỉ mẹ khiến Diểu thấy mình đã gây ra đau khổ cho một sinh linh có tình cảm.'},
+q1:{q:'Chi tiết thiên nhiên “mùa xuân” và “tiếng chim kêu” mở đầu tác phẩm mang dụng ý nghệ thuật gì?',o:['Báo trước một cuộc chiến ác liệt giữa người và thú','Tạo nền sinh động, làm nổi bật sự hài hòa của tự nhiên trước khi bị con người phá vỡ','Chỉ để giới thiệu thời gian của câu chuyện'],a:1,w:'Không gian rừng xuân yên bình làm nền cho xung đột khi con người bước vào bằng khẩu súng.'},
+h1:{h:'Điểm nóng 1 · Ánh mắt khỉ mẹ',q:'Ánh mắt của khỉ mẹ gợi cho Diểu cảm giác gì về sự tha hóa của chính mình?',o:['Cảm giác tự hào vì đã hạ được con mồi lớn','Cảm giác day dứt, nhận ra mình đã gây đau khổ và đánh mất lương tri','Cảm giác sợ khỉ sẽ quay lại trả thù'],a:1,w:'Ánh mắt oán giận của khỉ mẹ như tấm gương soi vào hành động tàn nhẫn của Diểu, khiến lương tri của anh bắt đầu lên tiếng.'},
+h2:{h:'Điểm nóng 2 · Vết máu trên thảm cỏ',q:'Sự tàn ác của con người đối với thiên nhiên được phản chiếu qua chi tiết nào?',o:['Tiếng chim hót trong rừng xuân','Làn sương mờ phủ trên tán cây','Vết máu thấm đỏ lông khỉ và tiếng kêu thét đau đớn của mẹ con nhà khỉ'],a:2,w:'Máu và tiếng kêu thét là dấu vết cụ thể của sự tàn phá mà con người gây ra cho sự sống trong rừng.'},
 qb:{q:'Việc dừng lại quan sát thiên nhiên gợi mở bước chuyển nào trong nhận thức của Diểu?',o:['Diểu bắt đầu sợ bầy khỉ','Diểu quên việc đi săn vì mệt','Diểu bắt đầu nhìn muông thú như những sinh linh có tình cảm và tự do'],a:2,w:'Quan sát lặng lẽ mở ra cách nhìn mới: thiên nhiên là sự sống đáng trân trọng, không chỉ là con mồi.'},
 q1e:{q:'Kết cục này cảnh báo điều gì?',o:['Săn bắn luôn đem lại hạnh phúc','Thời tiết xấu là lỗi của con người','Lòng tham và sự ích kỷ chỉ để lại mỏi mệt, trống rỗng và tội lỗi'],a:2,w:'Chiến lợi phẩm không lấp được khoảng trống trong lòng; cái giá của lòng tham do chính con người gánh.'},
-q2e:{q:'Việc buông súng, cởi bỏ quần áo rách thể hiện điều gì?',o:['Diểu bị lạnh nên cởi áo','Diểu từ bỏ lầm lỗi, trở về trạng thái hồn nhiên, hòa hợp với thiên nhiên','Diểu muốn trốn khỏi rừng'],a:1,w:'Hành động mang tính biểu tượng của sự thanh lọc và thức tỉnh lương tri.'},
+q2e:{q:'Việc buông súng, trút bỏ quần áo rách thể hiện điều gì?',o:['Diểu bị lạnh nên cởi áo','Diểu từ bỏ lầm lỗi, trở về trạng thái hồn nhiên, hòa hợp với thiên nhiên','Diểu muốn trốn khỏi rừng'],a:1,w:'Đây là hành động mang tính biểu tượng của sự thanh lọc và thức tỉnh lương tri.'},
 q7a:{q:'Hình ảnh “muối của rừng” có thể được hiểu như thế nào?',o:['Một loại gia vị người đi rừng mang theo','Thức ăn của loài khỉ','Biểu tượng của sự thanh lọc, vẻ đẹp và khả năng hướng thiện'],a:2,w:'Đó là hình ảnh biểu tượng; khi trả lời trên lớp, hãy dẫn thêm chi tiết trong văn bản.'},
 q7b:{q:'Tác phẩm gửi gắm thông điệp nào về quan hệ giữa con người và tự nhiên?',o:['Con người là chủ nhân thống trị thiên nhiên','Nên sống hòa hợp, trân trọng sự sống; lương tri luôn tồn tại trong mỗi người','Tốt nhất là tránh vào rừng'],a:1,w:'Con người và tự nhiên gắn bó; biết buông bỏ lòng tham là biết hướng thiện.'}};
-const OR='Bám nguyên tác (cần đối chiếu văn bản lớp dùng)',GT='Nhánh giả định do người thiết kế xây dựng';
+/* ===== Âm thanh tổng hợp bằng Web Audio ===== */
+let AC=null,MG=null,on=true,go=false,amb=[],tm=[],cur=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.85;MG.connect(AC.destination)}catch(e){AC=null}}if(AC&&AC.state=='suspended')AC.resume();return AC}
+function nbuf(s){const n=AC.sampleRate*s,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return b}
+function noise(type,f,q,vol,lfo){const s=AC.createBufferSource();s.buffer=nbuf(2);s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=vol;s.connect(fl);fl.connect(g);g.connect(MG);s.start();amb.push(s);
+if(lfo){const o=AC.createOscillator(),og=AC.createGain();o.frequency.value=lfo;og.gain.value=vol*.7;o.connect(og);og.connect(g.gain);o.start();amb.push(o)}}
+function chirp(t){const o=AC.createOscillator(),g=AC.createGain(),f=2200+Math.random()*1800;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.4,t+.08);o.frequency.exponentialRampToValueAtTime(f*.9,t+.16);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(MG);o.start(t);o.stop(t+.2)}
+function birds(){const run=()=>{const n=2+Math.floor(Math.random()*3),t=AC.currentTime;for(let i=0;i<n;i++)chirp(t+i*.16)};run();tm.push(setInterval(run,3200))}
+const CFG={chat:{n:6,f:[650,1000],d:.09,gap:.13,v:.12,w:'sawtooth',l:14},scream:{n:3,f:[1300,1900],d:.38,gap:.42,v:.16,w:'sawtooth',l:28},whim:{n:3,f:[720,420],d:.3,gap:.36,v:.08,w:'triangle',l:12},angry:{n:8,f:[500,850],d:.07,gap:.1,v:.14,w:'square',l:14}};
+function monkey(k){if(!AC)return;const c=CFG[k],t=AC.currentTime;for(let i=0;i<c.n;i++){const s=t+i*c.gap,o=AC.createOscillator(),g=AC.createGain(),b=AC.createBiquadFilter(),f0=c.f[0]*(1+Math.random()*.15),f1=c.f[1]*(1+Math.random()*.15);o.type=c.w;o.frequency.setValueAtTime(f0,s);o.frequency.linearRampToValueAtTime(f1,s+c.d);
+const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=c.l;lg.gain.value=f0*.06;l.connect(lg);lg.connect(o.frequency);l.start(s);l.stop(s+c.d+.05);
+b.type='bandpass';b.frequency.value=1400;b.Q.value=1.2;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(c.v,s+.015);g.gain.exponentialRampToValueAtTime(.001,s+c.d);o.connect(b);b.connect(g);g.connect(MG);o.start(s);o.stop(s+c.d+.05)}}
+function burst(dur,f0,f1,v){const t=AC.currentTime,s=AC.createBufferSource();s.buffer=nbuf(1);const f=AC.createBiquadFilter(),g=AC.createGain();f.type='lowpass';f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur*.6);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(MG);s.start(t);s.stop(t+dur+.1)}
+function shot(){if(!AC)return;burst(.9,5000,200,.9);const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.3);g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g);g.connect(MG);o.start(t);o.stop(t+.4)}
+function thud(){if(AC)burst(.18,700,120,.7)}
+const AMB={leaves:()=>noise('bandpass',3400,.5,.05,.3),birds:birds,wind:()=>noise('lowpass',380,.7,.22,.1)};
+function stopAll(){amb.forEach(n=>{try{n.stop()}catch(e){}});amb=[];tm.forEach(t=>{clearTimeout(t);clearInterval(t)});tm=[]}
+function play(){stopAll();if(!on||!cur||!ac())return;(cur.a||[]).forEach(n=>AMB[n]());(cur.o||[]).forEach(([d,f])=>tm.push(setTimeout(f,d*1000)));if(cur.r)tm.push(setInterval(()=>monkey(cur.r),8000))}
+/* ===== Nội dung 3 màn ===== */
+const M1='Màn 1 · Tiếng súng buổi sớm',M2='Màn 2 · Sự giằng xé nội tâm',M3='Màn 3 · Các kết cục phân nhánh';
+const FOR={a:['leaves','birds']};
 const P={
-cover:{s:'cover',cover:1,go:[['Bắt đầu hành trình','rules']]},
-rules:{s:'rules',t:'Trước khi bước vào rừng…',rules:['Bạn hóa thân thành Diểu và đọc từng tình huống.','Chọn hành động ở mỗi ngã rẽ; hệ quả sẽ mở ra trang kế tiếp.','Trả lời câu hỏi đọc hiểu: mỗi câu đúng được 10 điểm.','Có hai kết cục. Hãy chơi lại để khám phá cả hai.','Trang nào là nhánh giả định sẽ được ghi rõ.'],go:[['Tôi đã sẵn sàng','s1']]},
-s1:{s:'monkeys',t:'Gặp gia đình khỉ',tag:OR,x:'Buổi sáng đầu xuân, Diểu xách súng vào rừng. Giữa tán cây mờ sương, anh bắt gặp một gia đình khỉ đang chuyền cành; con khỉ đực to lớn che chở cho con cái và khỉ con. Khẩu súng vẫn ở trong tay anh. Bạn sẽ chọn hành động nào?',q:['q1'],go:[['A. Nâng súng, nhắm vào con khỉ đực','a',1],['B. Hạ súng xuống, đứng quan sát','b',2]]},
-a:{s:'shot',t:'Tiếng súng giữa rừng',tag:OR,x:'Tiếng súng phá tan sự yên ắng. Con khỉ đực ngã xuống; khỉ mẹ ôm chặt con, kêu thét, ánh mắt nhìn Diểu như oán trách. Niềm háo hức của người đi săn chợt nguội đi, nhường chỗ cho cảm giác bứt rứt khó gọi tên.',n:'Điều này cho thấy: bản năng săn bắn đã thắng, nhưng lương tri của Diểu bắt đầu lên tiếng.',q:['qa'],go:[['Tiếp tục','s5']]},
-b:{s:'calm',t:'Lặng lẽ quan sát',tag:GT,x:'Diểu hạ súng. Anh lặng người ngắm cả nhà khỉ quấn quýt bên nhau, thấy vẻ tự do, thanh thoát của muông thú. Nhưng thói quen đi săn và niềm kiêu hãnh của người thợ săn vẫn còn đó. Hai tiếng nói giằng co trong lòng anh.',n:'Điều này cho thấy: Diểu biết nhìn thiên nhiên bằng sự rung động, nhưng chưa dứt khỏi ham muốn chiếm hữu.',q:['qb'],go:[['Tiếp tục','s5']]},
-s5:{s:'chase',t:'Quyết định tiếp theo',tag:GT,x:'Rừng vẫn mịt mù sương. Trong Diểu, hai tiếng nói đối nhau: một bên là ham muốn chiếm hữu và sĩ diện của kẻ đi săn, một bên là nỗi day dứt và lòng trắc ẩn vừa thức dậy. Anh phải quyết định bước tiếp thế nào.',go:[['A. Đuổi theo đến cùng, đặt ham muốn săn bắn lên trước','e1',1],['B. Dừng lại, buông súng và suy ngẫm','e2',2]]},
-e1:{s:'cold',t:'Kết cục 1: Vòng luẩn quẩn',tag:GT,x:'Diểu mang chiến lợi phẩm về. Đường về nhiều trắc trở, trời đột ngột trở lạnh, quần áo rách bươm, người ê ẩm. Về đến nơi, anh nhận ra thứ mình mang theo chẳng đem lại hạnh phúc, chỉ còn mỏi mệt, trống rỗng và tội lỗi.',n:'Thông điệp: cái giá của lòng tham và sự ích kỷ.',q:['q1e'],go:[['Đến phần tổng kết','s7']]},
-e2:{s:'free',t:'Kết cục 2: Muối của rừng',tag:OR,x:'Diểu buông súng, thả những con khỉ đi. Anh cởi bỏ bộ quần áo rách, đứng giữa đất trời, cảm nhận hơi thở trong lành của rừng. Anh hiểu ra thứ “muối của rừng”: vị mặn mòi, thiêng liêng thanh lọc tâm hồn sau những lầm lỗi.',n:'Thông điệp: sự hòa hợp giữa con người và tự nhiên, lương tri luôn tồn tại trong mỗi người.',q:['q2e'],go:[['Đến phần tổng kết','s7']]},
-s7:{s:'free',t:'Câu hỏi tổng kết',x:'Hai câu cuối giúp bạn gom lại ý nghĩa của cả hành trình.',q:['q7a','q7b'],go:[['Hoàn thành','end']]},
-end:{s:'calm',t:'Hành trình khép lại',end:1,go:[['Chơi lại','cover']]}};
-let st={sc:0,path:[]};
+cover:{s:'cover',cover:1,snd:FOR,go:[['Bắt đầu hành trình','rules']]},
+rules:{s:'rules',t:'Trước khi bước vào rừng…',snd:{a:['leaves']},rules:['Bạn hóa thân thành Diểu qua 3 màn: Tiếng súng buổi sớm, Sự giằng xé nội tâm và Các kết cục.','Chọn hành động ở mỗi ngã rẽ; hệ quả mở ra ở trang kế tiếp.','Trả lời câu hỏi đọc hiểu: mỗi câu đúng được 10 điểm.','Có hai kết cục, hãy chơi lại để khám phá cả hai.','Bật loa để nghe tiếng rừng. Nút “Âm thanh” ở góc trên để tắt hoặc bật.'],go:[['Tôi đã sẵn sàng','m1']]},
+m1:{s:'cover',tag:M1,t:'Tiếng súng buổi sớm',snd:FOR,x:'Buổi sáng đầu xuân, Diểu xách súng vào rừng. Hơi lạnh thấm vào da thịt, lòng hắn rộn lên niềm háo hức của một kẻ đi săn giàu kinh nghiệm…',go:[['Tiếp tục','m1b']]},
+m1b:{s:'monkeys',tag:M1,t:'Gặp bầy khỉ vàng',snd:{a:['leaves','birds'],o:[[.6,()=>monkey('chat')]],r:'chat'},x:'Diểu phát hiện một bầy khỉ vàng đang chuyền cành. Nổi bật nhất là một con khỉ đực to lớn đang che chở cho con cái và khỉ con. Trước khi chọn hành động, hãy vượt qua câu hỏi đọc hiểu nhanh.',q:['q1'],go:[['A. Nâng súng, bóp cò nhắm thẳng vào khỉ đực','a','A'],['B. Hạ súng xuống, bật cười ngắm nhìn sự quấn quýt của gia đình nhà khỉ','b','B']]},
+a:{s:'shot',tag:M2+' · Nhánh A',t:'Phát súng vang lên',snd:{a:['leaves'],o:[[.3,shot],[1,()=>monkey('scream')]]},x:'Phát súng vang lên. Khỉ đực ngã xuống, máu thấm đỏ lông. Khỉ mẹ và khỉ con kêu thét đau đớn. Khỉ mẹ ôm chặt con, ánh mắt nhìn Diểu oán giận đến rợn ngợp. Hãy giải mã tâm lý Diểu qua hai điểm nóng.',q:['h1','h2'],go:[['Tiếp tục','a2']]},
+a2:{s:'shot',tag:M2+' · Nhánh A',t:'Bứt rứt lạ thường',snd:{a:['wind'],o:[[.4,()=>monkey('whim')]],r:'whim'},x:'Khỉ mẹ bị thương nặng nhưng vẫn cố bảo vệ con. Diểu thấy bứt rứt lạ thường. Anh phải quyết định.',go:[['A1. Nhẫn tâm bắt khỉ con và xách khỉ đực về','e1','A1'],['A2. Chợt động lòng, băng bó vết thương cho khỉ đực và thả chúng đi','e2','A2']]},
+b:{s:'calm',tag:M2+' · Nhánh B',t:'Kìm nén bản năng săn bắn',snd:{a:['leaves','birds'],o:[[.5,()=>monkey('chat')]]},x:'Diểu kìm nén bản năng săn bắn. Hắn nhận ra vẻ đẹp thanh cao, tự do của muông thú. Tuy nhiên, lòng tham và thói quen ích kỷ bỗng trỗi dậy khi hắn nghĩ đến những lời trêu chọc của bạn bè và lợi ích trước mắt.',q:['qb'],go:[['Tiếp tục','b2']]},
+b2:{s:'chase',tag:M2+' · Nhánh B',t:'Lời thách thức',snd:{a:['leaves'],o:[[.8,()=>monkey('angry')],[1.9,thud]]},x:'Khỉ đực bỗng quay lại ném một hòn đá về phía Diểu như một lời thách thức. Bản tính hiếu chiến nổi lên.',go:[['B1. Nổi giận, quyết định truy đuổi đến cùng để phục thù','a','B1'],['B2. Cười trừ, buông thõng súng quay về tay không','e2','B2']]},
+e1:{s:'cold',tag:M3,t:'Kết cục 1: Vòng luẩn quẩn của sự ích kỷ',snd:{a:['wind']},x:'Diểu mang chiến lợi phẩm về nhà. Trên đường đi gặp bao trắc trở, thời tiết trở lạnh đột ngột, quần áo rách bươm, Diểu ngã lăn lộn, ê ẩm toàn thân. Về đến nhà, hắn nhận ra chiến lợi phẩm chẳng mang lại hạnh phúc thực sự mà chỉ để lại sự mỏi mệt, trống rỗng và tội lỗi.',n:'Thông điệp rút ra: sự trả thù của tự nhiên và cái giá của lòng tham con người.',q:['q1e'],go:[['Đến phần tổng kết','s7']]},
+e2:{s:'free',tag:M3,t:'Kết cục 2: Sự thức tỉnh và hòa hợp (“Muối của rừng”)',snd:FOR,x:()=>(st.path.includes('B2')?'Diểu buông thõng súng, quay về tay không và bỗng thấy lòng nhẹ đi. Hắn trút bỏ hết quần áo rách rưới':'Diểu quyết định thả khỉ, ném súng vào bụi cây. Hắn trút bỏ hết quần áo rách rưới')+', đứng trần trụi giữa đất trời, cảm nhận hơi thở tinh khiết của thiên nhiên. Hắn nhận ra thứ “muối của rừng”, thứ gia vị mặn mòi, thiêng liêng giúp thanh lọc tâm hồn con người sau những lầm lỗi.',n:'Thông điệp rút ra: sự hòa hợp giữa con người và tự nhiên; sự hướng thiện và bản chất lương tri luôn tồn tại trong mỗi con người.',q:['q2e'],go:[['Đến phần tổng kết','s7']]},
+s7:{s:'cover',tag:M3,t:'Câu hỏi tổng kết',snd:FOR,x:'Hai câu cuối giúp bạn gom lại ý nghĩa của cả hành trình.',q:['q7a','q7b'],go:[['Hoàn thành','end']]},
+end:{s:'calm',t:'Hành trình khép lại',end:1,snd:FOR,go:[['Chơi lại','cover']]}};
+let st={sc:0,n:0,path:[]};
 const $=id=>document.getElementById(id);
 function show(id,pick){
-if(id=='cover')st={sc:0,path:[]};
+if(id=='cover')st={sc:0,n:0,path:[]};
 if(pick)st.path.push(pick);
-const p=P[id],app=$('app');let ans=0,need=(p.q||[]).length;
+const p=P[id],app=$('app');let ans=0,need=(p.q||[]).length;cur=p.snd;if(go)play();
+const tx=typeof p.x=='function'?p.x():p.x;
 let h='<div class="fade"><div class="art">'+scene(p.s);
 if(p.cover)h+='<div class="cover-t"><h1>Hành trình của Diểu</h1><p>Muối của rừng · Nguyễn Huy Thiệp</p><p>Một lựa chọn, một hành trình thức tỉnh.</p></div>';
 h+='</div><div class="body">';
-if(p.tag)h+='<span class="tag'+(p.tag==GT?' gt':'')+'">'+p.tag+'</span>';
+if(p.tag)h+='<span class="tag">'+p.tag+'</span>';
 if(p.t)h+='<h2>'+p.t+'</h2>';
-if(p.x)h+='<p>'+p.x+'</p>';
+if(tx)h+='<p>'+tx+'</p>';
 if(p.n)h+='<p class="note">'+p.n+'</p>';
 if(p.rules)h+='<ul class="r">'+p.rules.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
-if(p.end){const s=st.sc,r=s>=40?'Người đọc tinh tường':s>=30?'Người đọc chăm chú':'Hãy đọc lại tác phẩm và thử lần nữa';
-h+='<div class="big">'+s+'/50</div><h2 style="margin-top:8px">'+r+'</h2><p>Bạn đã đi theo '+(st.path.includes('e2')?'kết cục hướng thiện: Diểu buông súng và thức tỉnh.':'kết cục giả định: Diểu mang theo chiến lợi phẩm và nhận lại sự trống rỗng.')+' Hãy chơi lại để khám phá hướng còn lại.</p><p class="note">Giữa con người và rừng, điều quý nhất không phải là chiến lợi phẩm mà là biết dừng lại, biết trắc ẩn và biết trở về với lương tri.</p>'}
-(p.q||[]).forEach((k,i)=>{const q=Q[k];h+='<div class="q" data-k="'+k+'"><p class="qt">'+q.q+'</p>'+q.o.map((o,j)=>'<button class="opt" data-j="'+j+'">'+o+'</button>').join('')+'<p class="fb" aria-live="polite"></p></div>'});
+if(p.end){const m=st.n*10,r=st.sc>=m*.8?'Người đọc tinh tường':st.sc>=m*.6?'Người đọc chăm chú':'Hãy đọc lại tác phẩm và thử lần nữa';
+h+='<div class="big">'+st.sc+'/'+m+'</div><h2 style="margin-top:8px">'+r+'</h2><p>Bạn đã đi đến '+(st.path.includes('A1')?'Kết cục 1: Vòng luẩn quẩn của sự ích kỷ.':'Kết cục 2: Sự thức tỉnh và hòa hợp.')+' Hãy chơi lại để khám phá hướng còn lại.</p><p class="note">Giữa con người và rừng, điều quý nhất không phải là chiến lợi phẩm mà là biết dừng lại, biết trắc ẩn và biết trở về với lương tri.</p>'}
+(p.q||[]).forEach(k=>{const q=Q[k];h+='<div class="q" data-k="'+k+'">'+(q.h?'<p class="hot">'+q.h+'</p>':'')+'<p class="qt">'+q.q+'</p>'+q.o.map((o,j)=>'<button class="opt" data-j="'+j+'">'+o+'</button>').join('')+'<p class="fb" aria-live="polite"></p></div>'});
 h+='<div class="acts">';
 p.go.forEach((g,i)=>h+='<button class="btn'+(i&&p.go.length>1?' alt':'')+'" data-to="'+g[1]+'" data-pick="'+(g[2]||'')+'"'+(need?' disabled':'')+'>'+g[0]+'</button>');
 if(need)h+='<p class="hint" id="hint">Trả lời '+(need>1?'các câu hỏi':'câu hỏi')+' để tiếp tục.</p>';
@@ -132,12 +158,13 @@ app.querySelectorAll('.q').forEach(box=>{const q=Q[box.dataset.k];
 box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
 const j=+b.dataset.j,okk=j==q.a;
 box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.j==q.a)x.classList.add('ok')});
-if(!okk)b.classList.add('bad');else st.sc+=10;
+if(!okk)b.classList.add('bad');else st.sc+=10;st.n++;
 const fb=box.querySelector('.fb');fb.style.color=okk?'var(--ok)':'var(--bad)';
 fb.textContent=(okk?'Đúng, +10 điểm. ':'Chưa đúng. ')+q.w;
 $('sc').textContent='Điểm: '+st.sc;ans++;
 if(ans==need){app.querySelectorAll('.btn').forEach(x=>x.disabled=false);const hn=$('hint');if(hn)hn.remove()}})});
-app.querySelectorAll('.btn').forEach(b=>b.onclick=()=>show(b.dataset.to,b.dataset.pick||''))}
+app.querySelectorAll('.btn').forEach(b=>b.onclick=()=>{go=true;show(b.dataset.to,b.dataset.pick||'')})}
+$('sn').onclick=()=>{go=true;on=!on;$('sn').textContent='Âm thanh: '+(on?'bật':'tắt');play()};
 show('cover');
 </script>
 </body>
